@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodízio Morato - O Melhor da Cidade</title>
+    <style>
+        /* Variáveis de Cores (Foco em estimular o apetite) */
+        :root {
+            --primary-color: #d32f2f; /* Vermelho Fome */
+            --secondary-color: #ff9800; /* Laranja Energia */
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --bg-light: #fff8e1; /* Fundo creme/massa de pizza */
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header e Hero Section com Imagem de Fundo */
+        .hero {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-light);
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        /* Camada escura meio transparente sobre a imagem */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, background-color 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            background-color: #b71c1c;
+            transform: scale(1.05);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+        }
+
+        /* Preços do Rodízio */
+        .pricing-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .price-card {
+            background: white;
+            border-top: 5px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .price-card.destaque {
+            border-top-color: var(--secondary-color);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 152, 0, 0.2);
+        }
+
+        .price-card.destaque:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .price-card h3 {
+            color: var(--text-dark);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .price-card.destaque .price-value {
+            color: var(--secondary-color);
+        }
+
+        /* Cardápio de Pizzas */
+        .menu-filters {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 20px;
+            margin: 0 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .pizza-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .pizza-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--secondary-color);
+            font-weight: 500;
+        }
+
+        /* Informações: Horários e Pagamento */
+        .info-section {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .info-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .info-box h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .info-box p {
+            font-size: 1.2rem;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .payment-icons span {
+            background: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media(max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .price-card.destaque { transform: scale(1); }
+            .price-card.destaque:hover { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Rodízio Morato</h1>
+            <p>Coma o quanto aguentar, com a qualidade que você merece e um preço que cabe no bolso!</p>
+            <a href="#valores" class="btn-cta">Ver Valores</a>
+        </div>
+    </header>
+
+    <section id="valores">
+        <h2>Opções de Rodízio</h2>
+        <div class="pricing-container">
+            <div class="price-card">
+                <h3>Rodízio Kids</h3>
+                <p>Crianças até 10 anos</p>
+                <div class="price-value">R$ 40</div>
+                <p><small>*Não inclui pizzas da linha especial.</small></p>
+            </div>
+
+            <div class="price-card destaque">
+                <h3>Rodízio Completo</h3>
+                <p>Todos os sabores liberados</p>
+                <div class="price-value">R$ 70</div>
+                <p><small>Salgadas, Especiais e Doces</small></p>
+            </div>
+
+            <div class="price-card">
+                <h3>Completo + Bebida</h3>
+                <p>Rodízio Livre + Bebida Liberada</p>
+                <div class="price-value">R$ 100</div>
+                <p><small>Refrigerantes, Sucos e Água</small></p>
+            </div>
+        </div>
+    </section>
+
+    <section id="cardapio">
+        <h2>Nossos Sabores</h2>
+        <div class="menu-filters">
+            <button class="filter-btn active" onclick="filtrarPizzas('todas')">Todos os Sabores</button>
+            <button class="filter-btn" onclick="filtrarPizzas('salgada')">Pizzas Salgadas</button>
+            <button class="filter-btn" onclick="filtrarPizzas('especial')">Pizzas Especiais</button>
+            <button class="filter-btn" onclick="filtrarPizzas('doce')">Pizzas Doces</button>
+        </div>
+        
+        <div class="pizza-grid" id="lista-pizzas">
+            </div>
+    </section>
+
+    <div class="info-section">
+        <div class="info-grid">
+            <div class="info-box">
+                <h3>Horário de Funcionamento</h3>
+                <p>Segunda a Sábado</p>
+                <p><strong>18:00h às 23:00h</strong></p>
+                <p><small>Fechado aos Domingos</small></p>
+            </div>
+            
+            <div class="info-box">
+                <h3>Formas de Pagamento</h3>
+                <p>Aceitamos as principais opções:</p>
+                <div class="payment-icons">
+                    <span>PIX</span>
+                    <span>Cartões</span>
+                    <span>Dinheiro</span>
+                </div>
+                <p><small style="margin-top: 10px; display: block;">Crédito, Débito e Vale Refeição.</small></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Rodízio Morato. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Array de objetos com todos os sabores fornecidos
+        const sabores = [
+            { nome: "Muçarela", tipo: "salgada" },
+            { nome: "Calabresa", tipo: "salgada" },
+            { nome: "Portuguesa", tipo: "salgada" },
+            { nome: "Marguerita", tipo: "salgada" },
+            { nome: "Napolitana", tipo: "salgada" },
+            { nome: "Milho com Bacon", tipo: "salgada" },
+            { nome: "Palmito", tipo: "salgada" },
+            { nome: "Brócolis com Alho e Óleo", tipo: "salgada" },
+            
+            { nome: "Frango com Catupiry", tipo: "especial" },
+            { nome: "Quatro Queijos", tipo: "especial" },
+            { nome: "Pepperoni", tipo: "especial" },
+            { nome: "Lombo com Cream Cheese", tipo: "especial" },
+            { nome: "Atum com Cebola", tipo: "especial" },
+            { nome: "Rúcula com Tomate Seco", tipo: "especial" },
+            { nome: "Carbonara", tipo: "especial" },
+            { nome: "Abobrinha com Parmesão", tipo: "especial" },
+            { nome: "Carne Seca com Abóbora", tipo: "especial" },
+            { nome: "Quatro Cogumelos", tipo: "especial" },
+            { nome: "Parma com Geleia de Figo", tipo: "especial" },
+            { nome: "Brie com Mel e Damasco", tipo: "especial" },
+            { nome: "Camarão ao Pesto", tipo: "especial" },
+            { nome: "Trufada com Ovos", tipo: "especial" },
+            
+            { nome: "Chocolate com Morango", tipo: "doce" },
+            { nome: "Romeu e Julieta", tipo: "doce" },
+            { nome: "Brigadeiro", tipo: "doce" },
+            { nome: "Banana com Canela", tipo: "doce" },
+            { nome: "Nutella com Leite Ninho", tipo: "doce" },
+            { nome: "Doce de Leite com Coco", tipo: "doce" },
+            { nome: "Maçã com Nozes", tipo: "doce" },
+            { nome: "Pistache com Framboesa", tipo: "doce" }
+        ];
+
+        const containerPizzas = document.getElementById('lista-pizzas');
+        const botoesFiltro = document.querySelectorAll('.filter-btn');
+
+        // Função para renderizar as pizzas na tela
+        function renderizarPizzas(lista) {
+            containerPizzas.innerHTML = '';
+            lista.forEach(pizza => {
+                const div = document.createElement('div');
+                div.className = 'pizza-item';
+                div.textContent = pizza.nome;
+                containerPizzas.appendChild(div);
+            });
+        }
+
+        // Função para filtrar as pizzas pelos botões
+        function filtrarPizzas(categoria) {
+            // Atualiza classe ativa dos botões
+            botoesFiltro.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filtra o array
+            if (categoria === 'todas') {
+                renderizarPizzas(sabores);
+            } else {
+                const filtradas = sabores.filter(pizza => pizza.tipo === categoria);
+                renderizarPizzas(filtradas);
+            }
+        }
+
+        // Renderiza tudo ao carregar a página
+        window.onload = () => {
+            renderizarPizzas(sabores);
+        };
+    </script>
+
+</body>
+</html>
